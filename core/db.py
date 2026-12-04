@@ -373,7 +373,7 @@ def get_class_trend(session_id: int, minutes: int = 10) -> List[Dict]:
                 CAST(timestamp / 60 AS INTEGER) * 60 AS minute_bucket,
                 AVG(smoothed_engagement_score)        AS avg_score
             FROM engagement_logs
-            WHERE session_id = ?
+            WHERE session_id = ? AND timestamp >= (SELECT MAX(timestamp) - (? * 60) FROM engagement_logs WHERE session_id = ?)
             GROUP BY minute_bucket
             ORDER BY minute_bucket DESC
             LIMIT ?
