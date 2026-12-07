@@ -212,7 +212,7 @@ def run_phase1(default_student: str = "student01"):
     def _on_alert(student_id, label, alert_dict):
         """Callback: persist alert to DB and print to console."""
         db.log_alert(
-            session_id=session_id,
+                session_id=alert_dict.get("session_id"),
             label=label,
             timestamp=alert_dict["timestamp"],
             reason=alert_dict["reason"],
