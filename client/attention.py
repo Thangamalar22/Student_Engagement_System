@@ -107,9 +107,7 @@ def run_calibration(student_id: str):
                 draw_calibration_target(frame, corner, w, h, progress)
                 cv2.imshow("Calibration", frame)
                 if cv2.waitKey(1) & 0xFF == ord('q'):
-                    cap.release()
-                    cv2.destroyAllWindows()
-                    return None
+                                    break
 
     cap.release()
     cv2.destroyAllWindows()
